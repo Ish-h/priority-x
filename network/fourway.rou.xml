@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes>
+
+    <!-- Normal vehicle -->
+    <vType id="normal"
+           accel="2.6"
+           decel="4.5"
+           sigma="0.5"
+           length="5"
+           maxSpeed="13.9"
+           color="0,0,1"/>
+
+    <!-- Emergency vehicle -->
+    <vType id="emergency"
+           accel="3.0"
+           decel="5.0"
+           sigma="0.2"
+           length="5"
+           maxSpeed="16.7"
+           vClass="emergency"
+           guiShape="emergency"
+           color="1,0,0"/>
+
+
+    <!-- Routes -->
+
+    <!-- North → South -->
+    <route id="N_to_S" edges="N_in S_out"/>
+
+    <!-- South → North -->
+    <route id="S_to_N" edges="S_in N_out"/>
+
+    <!-- East → West -->
+    <route id="E_to_W" edges="E_in W_out"/>
+
+    <!-- West → East -->
+    <route id="W_to_E" edges="W_in E_out"/>
+
+
+    <!-- Normal traffic -->
+
+    <vehicle id="car_N1"
+             type="normal"
+             route="N_to_S"
+             depart="0"/>
+
+    <vehicle id="car_S1"
+             type="normal"
+             route="S_to_N"
+             depart="3"/>
+
+    <vehicle id="car_E1"
+             type="normal"
+             route="E_to_W"
+             depart="6"/>
+
+    <vehicle id="car_W1"
+             type="normal"
+             route="W_to_E"
+             depart="9"/>
+
+    <vehicle id="car_N2"
+             type="normal"
+             route="N_to_S"
+             depart="15"/>
+
+    <vehicle id="car_S2"
+             type="normal"
+             route="S_to_N"
+             depart="18"/>
+
+    <vehicle id="car_E2"
+             type="normal"
+             route="E_to_W"
+             depart="21"/>
+
+    <vehicle id="car_W2"
+             type="normal"
+             route="W_to_E"
+             depart="24"/>
+
+
+    <!-- Emergency vehicle -->
+    <vehicle id="ambulance"
+             type="emergency"
+             route="W_to_E"
+             depart="30"/>
+
+</routes>

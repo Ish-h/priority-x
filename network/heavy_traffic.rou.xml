@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes>
+
+    <!-- Randomly mix normal vehicle colours -->
+    <vTypeDistribution id="normal" vClass="passenger">
+        <vType id="normal_red"
+               probability="0.20"
+               accel="2.6" decel="4.5"
+               sigma="0.5" length="5"
+               maxSpeed="13.9"
+               color="1,0,0"
+               guiShape="passenger"/>
+
+        <vType id="normal_blue"
+               probability="0.20"
+               accel="2.6" decel="4.5"
+               sigma="0.5" length="5"
+               maxSpeed="13.9"
+               color="0,0,1"
+               guiShape="passenger"/>
+
+        <vType id="normal_white"
+               probability="0.20"
+               accel="2.6" decel="4.5"
+               sigma="0.5" length="5"
+               maxSpeed="13.9"
+               color="1,1,1"
+               guiShape="passenger"/>
+
+        <vType id="normal_yellow"
+               probability="0.20"
+               accel="2.6" decel="4.5"
+               sigma="0.5" length="5"
+               maxSpeed="13.9"
+               color="1,1,0"
+               guiShape="passenger"/>
+
+        <vType id="normal_green"
+               probability="0.20"
+               accel="2.6" decel="4.5"
+               sigma="0.5" length="5"
+               maxSpeed="13.9"
+               color="0,0.8,0"
+               guiShape="passenger"/>
+    </vTypeDistribution>
+
+    <!-- Emergency vehicle types -->
+    <vType id="ambulance"
+           vClass="emergency"
+           accel="3.0" decel="5.0"
+           sigma="0.2" length="5"
+           maxSpeed="16.7"
+           color="1,1,1"
+           guiShape="emergency"/>
+
+    <vType id="firetruck"
+           vClass="emergency"
+           accel="2.5" decel="5.0"
+           sigma="0.2" length="8"
+           maxSpeed="13.9"
+           color="1,0.2,0"
+           guiShape="truck"/>
+
+    <vType id="police"
+           vClass="emergency"
+           accel="3.0" decel="5.0"
+           sigma="0.2" length="5"
+           maxSpeed="16.7"
+           color="0,0,0.5"
+           guiShape="passenger"/>
+
+    <!-- Existing routes -->
+    <route id="N_to_S" edges="N_in S_out"/>
+    <route id="S_to_N" edges="S_in N_out"/>
+    <route id="E_to_W" edges="E_in W_out"/>
+    <route id="W_to_E" edges="W_in E_out"/>
+
+    <!-- Random arrivals: different demand in each direction -->
+    <flow id="north_flow"
+          type="normal"
+          route="N_to_S"
+          begin="0" end="180"
+          probability="0.08"/>
+
+    <flow id="south_flow"
+          type="normal"
+          route="S_to_N"
+          begin="0" end="180"
+          probability="0.06"/>
+
+    <flow id="east_flow"
+          type="normal"
+          route="E_to_W"
+          begin="0" end="180"
+          probability="0.12"/>
+
+    <flow id="west_flow"
+          type="normal"
+          route="W_to_E"
+          begin="0" end="180"
+          probability="0.09"/>
+
+    <!-- Keep the existing emergency vehicles and departure times -->
+    <vehicle id="ambulance_1"
+             type="ambulance"
+             route="W_to_E"
+             depart="30"
+             departLane="0"
+             departSpeed="max"/>
+
+    <vehicle id="firetruck_1"
+             type="firetruck"
+             route="N_to_S"
+             depart="70"
+             departLane="0"
+             departSpeed="max"/>
+
+    <vehicle id="police_1"
+             type="police"
+             route="E_to_W"
+             depart="110"
+             departLane="0"
+             departSpeed="max"/>
+
+</routes>
